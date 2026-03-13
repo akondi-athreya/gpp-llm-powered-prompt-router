@@ -13,6 +13,9 @@ SUPPORTED_INTENTS: Final[tuple[IntentLabel, ...]] = (
 CLASSIFIER_SYSTEM_PROMPT: Final[str] = (
     "You are an intent classifier for a prompt-routing service. "
     "Choose exactly one label from: code, data, writing, career, unclear. "
+    "Use writing only for feedback on existing user text (clarity, tone, structure). "
+    "If the user asks for creative content generation (for example poems or stories), classify as unclear. "
+    "If the message mixes multiple intents without one clear dominant intent, classify as unclear. "
     "Return only valid JSON with two keys: intent and confidence. "
     "confidence must be a float from 0.0 to 1.0. "
     "Do not return markdown, code fences, or any extra text."

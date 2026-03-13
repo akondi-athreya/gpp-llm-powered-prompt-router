@@ -43,6 +43,7 @@ Thumbs.db # Windows
 
 # Logs and databases
 *.log
+route_log.jsonl
 local_settings.py # Django specific
 db.sqlite3 # SQLite database file
 

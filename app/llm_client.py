@@ -3,6 +3,17 @@ import openai
 from app.config import settings
 
 
+def _resolve_base_url() -> str | None:
+    if settings.openai_base_url:
+        return settings.openai_base_url
+
+    # Groq uses OpenAI-compatible API and gsk_ keys.
+    if settings.openai_api_key.startswith("gsk_"):
+        return "https://api.groq.com/openai/v1"
+
+    return None
+
+
 async def call_llm(
     user_message: str,
     system_prompt: str,
@@ -24,7 +35,12 @@ async def call_llm(
     Raises:
         openai.APIError: If the API call fails.
     """
-    client = openai.AsyncOpenAI(api_key=settings.openai_api_key)
+    client_kwargs: dict[str, str] = {"api_key": settings.openai_api_key}
+    base_url = _resolve_base_url()
+    if base_url:
+        client_kwargs["base_url"] = base_url
+
+    client = openai.AsyncOpenAI(**client_kwargs)
     response = await client.chat.completions.create(
         model=model or settings.openai_model,
         messages=[
