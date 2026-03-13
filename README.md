@@ -10,6 +10,7 @@ A production-style FastAPI service that routes user requests to specialized AI p
 - API Reference
 - Configuration
 - Quick Start
+- Docker
 - Logging and Observability
 - Testing
 - Requirement Traceability
@@ -153,6 +154,27 @@ Health check:
 ```bash
 curl -s http://127.0.0.1:8000/health
 ```
+
+## Docker
+
+Build and run with Docker:
+
+```bash
+docker build -t llm-prompt-router .
+docker run --rm --env-file .env -p 8000:8000 llm-prompt-router
+```
+
+Run with Docker Compose:
+
+```bash
+docker compose up --build
+```
+
+Container notes:
+
+- The app listens on port `8000` inside the container.
+- Pass environment variables with `--env-file .env` or `docker compose`.
+- `route_log.jsonl` is stored inside the container filesystem unless you add a volume.
 
 ## Logging and Observability
 
